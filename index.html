@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TikTok Black Friday Gift</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap');
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #000;
+            touch-action: manipulation;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Gradient Background */
+        .app-bg {
+            background: linear-gradient(180deg, #a1c4fd 0%, #c2e9fb 50%, #d4fc79 100%);
+            background: linear-gradient(160deg, #89f7fe 0%, #66a6ff 100%); 
+            background: radial-gradient(circle at 50% 30%, #a8edea 0%, #fed6e3 100%);
+            background: linear-gradient(to bottom, #dbeafe 0%, #2dd4bf 40%, #c084fc 100%);
+            background-attachment: local;
+        }
+
+        /* Coin Animation */
+        @keyframes fallAndFade {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            80% {
+                transform: translateY(450px) scale(0.4); /* Increased drop distance slightly */
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(500px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .coin {
+            position: absolute;
+            width: 70px; /* Coin size */
+            height: 70px;
+            background: url('https://i.ibb.co/4wRmpdNN/IMG-5144.webp') no-repeat center center;
+            background-size: contain; 
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 20;
+            transition: transform 0.1s;
+        }
+
+        .coin:active {
+            transform: scale(0.9);
+        }
+
+        .falling {
+            pointer-events: none;
+            animation: fallAndFade 0.7s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+        }
+
+        /* Tree Styles */
+        .tree-container {
+            position: relative;
+            width: 380px; /* Increased container width for larger tree */
+            height: auto;
+            margin: 0 auto;
+            z-index: 10;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Custom Modal Transition */
+        .modal-enter {
+            transform: scale(0.8);
+            opacity: 0;
+        }
+        .modal-enter-active {
+            transform: scale(1);
+            opacity: 1;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Success Checkmark Animation */
+        .check-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #25F4EE, #FE2C55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+        .check-icon {
+            font-size: 40px;
+            color: white;
+            opacity: 0;
+            transform: scale(0);
+            animation: checkPop 0.5s 0.3s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes checkPop {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Infinity Symbol */
+        .infinity-symbol {
+            font-size: 50px;
+            background: linear-gradient(90deg, #FE2C55, #25F4EE);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.5s ease;
+        }
+        .infinity-visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* TikTok Input */
+        .tk-input {
+            background: rgba(255,255,255,0.9);
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        .tk-input:focus {
+            border-color: #FE2C55;
+            outline: none;
+            background: white;
+        }
+
+        /* Ripple Effect Button */
+        .btn-tiktok {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-tiktok::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255,255,255,0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+        .btn-tiktok:active::after {
+            animation: ripple 0.6s ease-out;
+        }
+        @keyframes ripple {
+            0% { transform: scale(0, 0); opacity: 0.5; }
+            100% { transform: scale(40, 40); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-black flex items-center justify-center min-h-screen">
+
+    <!-- Phone Frame -->
+    <div class="relative w-full min-h-screen md:min-h-0 md:w-[375px] md:h-[812px] md:rounded-[40px] overflow-y-auto no-scrollbar app-bg shadow-2xl md:border-8 md:border-gray-900 flex flex-col">
+        
+        <!-- Status Bar Fake -->
+        <div class="absolute top-0 w-full h-12 flex justify-between items-center px-6 z-50 text-gray-800 text-sm font-semibold pointer-events-none">
+            <span>9:41</span>
+            <div class="flex gap-1.5">
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-battery-full"></i>
+            </div>
+        </div>
+
+        <!-- SCENE 1: TREE & COLLECTION -->
+        <div id="scene1" class="w-full flex-grow flex flex-col items-center pt-20 pb-20 transition-opacity duration-500 relative min-h-[700px]">
+            <!-- Header Text -->
+            <div class="absolute top-14 left-6 text-left pointer-events-none z-50">
+                <h1 class="text-3xl font-extrabold text-gray-900 leading-tight drop-shadow-sm">Black<br>Friday</h1>
+            </div>
+
+            <!-- Tree Container -->
+            <div class="tree-container mt-4 relative">
+                <!-- Tree Image (UPDATED: Larger) -->
+                <div class="relative z-10 pointer-events-none">
+                    <img src="https://i.ibb.co/mkQhVRf/photo-output.png" alt="Christmas Tree" class="w-[360px] h-auto drop-shadow-2xl block">
+                </div>
+                
+                <!-- Decorations (Coins: Re-positioned for larger tree) -->
+                <!-- Top row -->
+                <div class="coin absolute top-[80px] left-[155px]" id="c1" onclick="collectCoin(this)"></div>
+                
+                <!-- Second row -->
+                <div class="coin absolute top-[140px] left-[100px]" id="c2" onclick="collectCoin(this)"></div>
+                <div class="coin absolute top-[140px] left-[210px]" id="c3" onclick="collectCoin(this)"></div>
+                
+                <!-- Third row -->
+                <div class="coin absolute top-[200px] left-[60px]" id="c4" onclick="collectCoin(this)"></div>
+                <div class="coin absolute top-[200px] left-[155px]" id="c5" onclick="collectCoin(this)"></div>
+                <div class="coin absolute top-[200px] left-[250px]" id="c6" onclick="collectCoin(this)"></div>
+                
+                <!-- Bottom row -->
+                <div class="coin absolute top-[260px] left-[30px]" id="c7" onclick="collectCoin(this)"></div>
+                <div class="coin absolute top-[260px] left-[110px]" id="c8" onclick="collectCoin(this)"></div>
+                <div class="coin absolute top-[260px] left-[200px]" id="c9" onclick="collectCoin(this)"></div>
+                <div class="coin absolute top-[260px] left-[280px]" id="c10" onclick="collectCoin(this)"></div>
+            </div>
+
+            <!-- Gift Box Area (Smaller Box) -->
+            <div class="w-full flex flex-col items-center z-40 relative mt-2">
+                <!-- Infinity Symbol -->
+                <div id="infinityDisplay" class="infinity-symbol mb-2 h-16 flex items-center justify-center absolute -top-16 z-50">
+                    <i class="fas fa-infinity text-6xl drop-shadow-md"></i>
+                </div>
+
+                <!-- Box Image (Smaller w-[140px]) -->
+                <div class="relative z-20">
+                     <img src="https://i.ibb.co/bM1t9SCr/photo-output.png" alt="Gift Box" class="w-[140px] h-auto drop-shadow-2xl">
+                </div>
+
+                <!-- Next Button -->
+                <button id="nextBtn" onclick="showInputScene()" class="mt-4 bg-white text-black font-bold py-3 px-12 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-500 hover:scale-105 active:scale-95 btn-tiktok transform translate-y-4">
+                    NEXT
+                </button>
+            </div>
+        </div>
+
+        <!-- SCENE 2: INPUT OVERLAY -->
+        <div id="scene2" class="hidden fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-center justify-center p-6 opacity-0 transition-opacity duration-300">
+            <div id="modalCard" class="bg-white/90 backdrop-blur-md w-full max-w-xs rounded-3xl p-6 shadow-2xl transform scale-90 transition-transform duration-300 text-center relative border border-white/50">
+                
+                <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+
+                <h2 class="text-2xl font-black text-gray-900 mb-1">Black</h2>
+                <h2 class="text-2xl font-black text-gray-900 mb-6">Friday</h2>
+
+                <div class="text-left mb-2">
+                    <label class="text-sm font-bold text-gray-600 ml-2">Nickname</label>
+                </div>
+                <input type="text" id="nicknameInput" placeholder="Enter username..." class="w-full bg-gray-100 text-gray-900 font-bold text-lg py-3 px-4 rounded-2xl mb-6 tk-input text-center placeholder-gray-400">
+
+                <button onclick="submitNickname()" class="w-full bg-[#FE2C55] text-white font-bold text-xl py-3 rounded-2xl shadow-lg hover:bg-[#e61e45] transition-colors btn-tiktok">
+                    OK
+                </button>
+            </div>
+        </div>
+
+        <!-- SCENE 3: SUCCESS -->
+        <div id="scene3" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-6">
+            <div class="bg-white/20 backdrop-blur-xl w-full h-full absolute inset-0"></div>
+            
+            <div class="relative bg-white rounded-[40px] p-8 w-full max-w-sm shadow-2xl text-center transform transition-all animate-[popIn_0.5s_ease-out]">
+                <div class="absolute top-6 left-6 text-left">
+                    <div class="bg-black text-white text-xs font-bold px-2 py-1 rounded-md mb-1 inline-block">TikTok</div>
+                    <div class="font-bold text-gray-800 leading-none">Black<br>Friday</div>
+                </div>
+
+                <div class="mt-16">
+                    <div class="check-circle shadow-lg shadow-[#25F4EE]/30">
+                        <i class="fas fa-check check-icon"></i>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 leading-tight">
+                        Tiktok coins are already on your balance!
+                    </h3>
+                    
+                    <p class="text-gray-500 font-medium text-sm mb-8">
+                        Check your wallet in the app.
+                    </p>
+
+                    <button onclick="location.reload()" class="bg-black text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-gray-800 transition-transform active:scale-95">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let collectedCount = 0;
+        const totalCoins = 10;
+
+        function collectCoin(element) {
+            if(element.classList.contains('falling')) return;
+            
+            element.classList.add('falling');
+            collectedCount++;
+
+            if(collectedCount === totalCoins) {
+                setTimeout(() => {
+                    document.getElementById('infinityDisplay').classList.add('infinity-visible');
+                    
+                    const btn = document.getElementById('nextBtn');
+                    btn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+                }, 800);
+            }
+        }
+
+        function showInputScene() {
+            const scene2 = document.getElementById('scene2');
+            const card = document.getElementById('modalCard');
+            
+            scene2.classList.remove('hidden');
+            void scene2.offsetWidth;
+            
+            scene2.classList.remove('opacity-0');
+            card.classList.remove('scale-90');
+            card.classList.add('scale-100');
+            
+            document.getElementById('nicknameInput').focus();
+        }
+
+        function closeModal() {
+            const scene2 = document.getElementById('scene2');
+            scene2.classList.add('opacity-0');
+            setTimeout(() => {
+                scene2.classList.add('hidden');
+            }, 300);
+        }
+
+        function submitNickname() {
+            const input = document.getElementById('nicknameInput');
+            if(input.value.trim() === "") {
+                input.classList.add('animate-pulse', 'border-red-500');
+                setTimeout(() => input.classList.remove('animate-pulse', 'border-red-500'), 1000);
+                return;
+            }
+
+            const btn = event.currentTarget;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            
+            setTimeout(() => {
+                document.getElementById('scene2').classList.add('hidden');
+                document.getElementById('scene3').classList.remove('hidden');
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
